@@ -10,7 +10,12 @@ const valid = {
 
 describe("parseEnv", () => {
   it("accepts a complete configuration and fills defaults", () => {
-    expect(parseEnv(valid)).toEqual({ ...valid, NODE_ENV: "development", PORT: 4000 });
+    expect(parseEnv(valid)).toEqual({
+      ...valid,
+      NODE_ENV: "development",
+      PORT: 4000,
+      EMAIL_FROM: "Lumora Health <onboarding@resend.dev>",
+    });
   });
 
   it("explains every missing value", () => {

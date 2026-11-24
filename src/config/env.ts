@@ -21,6 +21,8 @@ const envSchema = z.object({
   BETTER_AUTH_URL: z.string().url("Must be a full URL such as http://localhost:4000"),
   // Without a Resend key the API still works and emails are only written to the log.
   RESEND_API_KEY: z.string().optional(),
+  // Shared secret the scheduler sends to the reminder endpoint. Without it the endpoint stays shut.
+  CRON_SECRET: z.string().min(16).optional(),
   EMAIL_FROM: z.string().default("Lumora Health <onboarding@resend.dev>"),
 });
 

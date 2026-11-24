@@ -2,7 +2,9 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
+import { toNodeHandler } from "better-auth/node";
 import { pinoHttp } from "pino-http";
+import { auth } from "./auth/server.js";
 import type { Env } from "./config/env.js";
 import { createLogger } from "./lib/logger.js";
 import { errorHandler } from "./middleware/error-handler.js";
@@ -39,6 +41,9 @@ export function createApp(env: Env) {
       legacyHeaders: false,
     }),
   );
+  // Better Auth reads the raw body itself, so it has to be mounted before express.json.
+  app.all("/api/auth/*splat", toNodeHandler(auth));
+
   app.use(express.json({ limit: "100kb" }));
 
   app.use("/api/health", healthRouter);

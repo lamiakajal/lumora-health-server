@@ -15,7 +15,9 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
   }
 
   if (err instanceof HttpError) {
-    res.status(err.status).json({ error: err.message, details: err.details });
+    res
+      .status(err.status)
+      .json({ error: err.message, details: err.details, fields: err.fields });
     return;
   }
 

@@ -32,7 +32,13 @@ export function validateWeeklyRules(rules: readonly WeeklyRule[]): string | null
       return `Use at most ${MAX_WINDOWS_PER_DAY} time windows per day.`;
     }
     for (let index = 1; index < windows.length; index++) {
-      if (minutesOfDay(windows[index].start) < minutesOfDay(windows[index - 1].end)) {
+      const previous = windows[index - 1];
+      const current = windows[index];
+      if (
+        previous &&
+        current &&
+        minutesOfDay(current.start) < minutesOfDay(previous.end)
+      ) {
         return "Time windows on the same day cannot overlap.";
       }
     }

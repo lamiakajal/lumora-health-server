@@ -145,8 +145,8 @@ describe("generateSlots", () => {
       "2026-11-23",
       "2026-11-24",
     ]);
-    expect(result[0].slots).toHaveLength(0); // Sunday
-    expect(result[1].slots).toHaveLength(10); // Monday
-    expect(result[2].slots).toHaveLength(0); // Tuesday has no rule in this config
+    expect(result[0]?.slots).toHaveLength(0); // Sunday
+    expect(result[1]?.slots).toHaveLength(10); // Monday
+    expect(result[2]?.slots).toHaveLength(0); // Tuesday has no rule in this config
   });
 });

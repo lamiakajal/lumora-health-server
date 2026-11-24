@@ -43,8 +43,8 @@ export function getTimeZoneOffsetMs(instant: Date, timeZone: string): number {
 
 /** "2026-11-23" + "09:00" in America/New_York -> the matching UTC instant. */
 export function zonedTimeToUtc(date: string, time: string, timeZone: string): Date {
-  const [year, month, day] = date.split("-").map(Number);
-  const [hour, minute] = time.split(":").map(Number);
+  const [year = 0, month = 1, day = 1] = date.split("-").map(Number);
+  const [hour = 0, minute = 0] = time.split(":").map(Number);
   const wallClock = Date.UTC(year, month - 1, day, hour, minute);
 
   // Two passes so the answer is right on the days the clocks change.
@@ -65,7 +65,7 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export function isValidLocalDate(value: string): boolean {
   if (!DATE_PATTERN.test(value)) return false;
-  const [year, month, day] = value.split("-").map(Number);
+  const [year = 0, month = 1, day = 1] = value.split("-").map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
   return (
     date.getUTCFullYear() === year &&
@@ -76,18 +76,18 @@ export function isValidLocalDate(value: string): boolean {
 
 /** 0 = Sunday ... 6 = Saturday, for a calendar date (the same in every time zone). */
 export function dayOfWeek(date: string): number {
-  const [year, month, day] = date.split("-").map(Number);
+  const [year = 0, month = 1, day = 1] = date.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, day)).getUTCDay();
 }
 
 export function addDays(date: string, amount: number): string {
-  const [year, month, day] = date.split("-").map(Number);
+  const [year = 0, month = 1, day = 1] = date.split("-").map(Number);
   const result = new Date(Date.UTC(year, month - 1, day + amount));
   return result.toISOString().slice(0, 10);
 }
 
 export function minutesOfDay(time: string): number {
-  const [hour, minute] = time.split(":").map(Number);
+  const [hour = 0, minute = 0] = time.split(":").map(Number);
   return hour * 60 + minute;
 }
 

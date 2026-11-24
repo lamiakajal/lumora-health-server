@@ -93,6 +93,7 @@ describe("time off conversion", () => {
 
   it("covers whole local days", () => {
     const [interval] = timeOffToIntervals([entry], zone);
+    if (!interval) throw new Error("expected one interval");
     expect(interval.start.toISOString()).toBe("2026-11-26T08:00:00.000Z"); // midnight PST
     expect(interval.end.toISOString()).toBe("2026-11-28T08:00:00.000Z"); // midnight after the 27th
   });

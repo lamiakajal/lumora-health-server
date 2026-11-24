@@ -8,7 +8,10 @@ const envSchema = z.object({
     .url("Must be the full URL of the web app, such as http://localhost:3000"),
   MONGODB_URI: z
     .string()
-    .min(1, "Add your MongoDB connection string (include the database name, e.g. /lumora)."),
+    .min(
+      1,
+      "Add your MongoDB connection string (include the database name, e.g. /lumora).",
+    ),
   BETTER_AUTH_SECRET: z
     .string()
     .min(

@@ -28,7 +28,9 @@ describe("parseEnv", () => {
   });
 
   it("rejects a client url that is not a url", () => {
-    expect(() => parseEnv({ ...valid, CLIENT_URL: "localhost" })).toThrowError(/full URL/);
+    expect(() => parseEnv({ ...valid, CLIENT_URL: "localhost" })).toThrowError(
+      /full URL/,
+    );
   });
 
   it("coerces the port from a string", () => {

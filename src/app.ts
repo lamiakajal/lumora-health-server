@@ -25,7 +25,8 @@ export function createApp(env: Env) {
   const allowedOrigins = [env.CLIENT_URL.replace(/\/$/, "")];
   app.use(
     cors({
-      origin: (origin, callback) => callback(null, !origin || allowedOrigins.includes(origin)),
+      origin: (origin, callback) =>
+        callback(null, !origin || allowedOrigins.includes(origin)),
       credentials: true,
       methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
     }),

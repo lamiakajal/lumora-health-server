@@ -27,9 +27,13 @@ describe("api shell", () => {
   });
 
   it("only allows the configured web origin", async () => {
-    const res = await request(app).get("/api/health").set("Origin", "http://localhost:3000");
+    const res = await request(app)
+      .get("/api/health")
+      .set("Origin", "http://localhost:3000");
     expect(res.headers["access-control-allow-origin"]).toBe("http://localhost:3000");
-    const other = await request(app).get("/api/health").set("Origin", "https://evil.example");
+    const other = await request(app)
+      .get("/api/health")
+      .set("Origin", "https://evil.example");
     expect(other.headers["access-control-allow-origin"]).toBeUndefined();
   });
 

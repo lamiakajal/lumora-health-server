@@ -42,10 +42,10 @@ export const auth = betterAuth({
   },
 
   // Counters live in the database so limits still hold when the API runs as several
-  // short-lived serverless instances.
+  // short-lived serverless instances. Tests have no database, so they count in memory.
   rateLimit: {
     enabled: true,
-    storage: "database",
+    storage: env.NODE_ENV === "test" ? "memory" : "database",
     window: 60,
     max: 60,
     customRules: {

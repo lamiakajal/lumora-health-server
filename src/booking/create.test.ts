@@ -71,7 +71,7 @@ describe("placeBooking", () => {
     const result = await placeBooking(args(repo));
     expect(result.start.toISOString()).toBe("2026-11-23T17:00:00.000Z");
     expect(result.end.toISOString()).toBe("2026-11-23T17:30:00.000Z");
-    expect(repo.saved[0].timezone).toBe("America/Los_Angeles");
+    expect(repo.saved[0]?.timezone).toBe("America/Los_Angeles");
   });
 
   it("rejects a time that is not on the doctor's schedule", async () => {

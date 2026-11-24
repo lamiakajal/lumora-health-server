@@ -50,6 +50,6 @@ describe("weeklyRevenue", () => {
       3,
       now,
     );
-    expect(result[1].completed).toBe(5000); // week of 2026-11-16
+    expect(result[1]?.completed).toBe(5000); // week of 2026-11-16
   });
 });

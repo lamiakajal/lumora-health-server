@@ -32,7 +32,7 @@ describe("availabilitySchema", () => {
       ...valid,
       timeOff: [{ startDate: "2026-12-24", endDate: "2026-12-24" }],
     });
-    expect(result.success && result.data.timeOff[0].reason).toBe("");
+    expect(result.success && result.data.timeOff[0]?.reason).toBe("");
   });
 });
 

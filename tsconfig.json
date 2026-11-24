@@ -16,5 +16,5 @@
     "outDir": "dist",
     "rootDir": "."
   },
-  "include": ["src", "api", "vitest.config.ts"]
+  "include": ["src", "api", "vitest.config.ts", "vitest.setup.ts"]
 }

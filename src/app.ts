@@ -8,8 +8,14 @@ import { auth } from "./auth/server.js";
 import type { Env } from "./config/env.js";
 import { createLogger } from "./lib/logger.js";
 import { errorHandler } from "./middleware/error-handler.js";
+import { noStore } from "./middleware/no-store.js";
 import { notFound } from "./middleware/not-found.js";
+import { adminRouter } from "./routes/admin.js";
+import { availabilityRouter } from "./routes/availability.js";
+import { bookingsRouter } from "./routes/bookings.js";
+import { cronRouter } from "./routes/cron.js";
 import { healthRouter } from "./routes/health.js";
+import { providerRouter } from "./routes/provider.js";
 
 export function createApp(env: Env) {
   const app = express();
@@ -46,7 +52,13 @@ export function createApp(env: Env) {
 
   app.use(express.json({ limit: "100kb" }));
 
+  app.use("/api", noStore);
   app.use("/api/health", healthRouter);
+  app.use("/api/availability", availabilityRouter);
+  app.use("/api/bookings", bookingsRouter);
+  app.use("/api/provider", providerRouter);
+  app.use("/api/admin", adminRouter);
+  app.use("/api/cron", cronRouter);
 
   app.use(notFound);
   app.use(errorHandler);

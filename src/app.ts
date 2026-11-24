@@ -21,9 +21,11 @@ export function createApp(env: Env) {
   }
 
   app.use(helmet());
+  // A single string origin is echoed back for every caller, so check against a list instead.
+  const allowedOrigins = [env.CLIENT_URL.replace(/\/$/, "")];
   app.use(
     cors({
-      origin: env.CLIENT_URL,
+      origin: (origin, callback) => callback(null, !origin || allowedOrigins.includes(origin)),
       credentials: true,
       methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
     }),

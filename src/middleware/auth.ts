@@ -2,6 +2,7 @@ import type { RequestHandler } from "express";
 import { fromNodeHeaders } from "better-auth/node";
 import { auth } from "../auth/server.js";
 import { hasRole, normalizeRole, type Role } from "../auth/roles.js";
+import { getProviderForUser, type ProviderProfile } from "../booking/provider-service.js";
 import { HttpError } from "../lib/http-error.js";
 
 export type AuthContext = {
@@ -17,6 +18,8 @@ declare global {
     interface Request {
       /** Set by requireAuth and the role guards built on it. */
       auth?: AuthContext;
+      /** The doctor profile linked to the account. Only set by loadProvider. */
+      provider?: ProviderProfile | null;
     }
   }
 }
@@ -49,3 +52,10 @@ export function requireRole(...allowed: Role[]): RequestHandler[] {
 
 export const requireStaff = requireRole("doctor", "admin");
 export const requireAdmin = requireRole("admin");
+
+/** Adds the doctor profile for signed-in doctors. Administrators get null. */
+export const loadProvider: RequestHandler = async (req, _res, next) => {
+  req.provider =
+    req.auth?.role === "doctor" ? await getProviderForUser(req.auth.userId) : null;
+  next();
+};

@@ -1,4 +1,4 @@
-import { isValidObjectId, type Types } from "mongoose";
+import mongoose, { type Types } from "mongoose";
 import type { Doctor } from "../catalog/doctors.js";
 import { AvailabilityModel, BookingModel, ProviderModel } from "../db/models/index.js";
 import { connectToDatabase } from "../db/mongoose.js";
@@ -265,7 +265,7 @@ export async function cancelBooking({
   isAdmin,
   reason,
 }: CancelArgs): Promise<BookingEmailData | null> {
-  if (!isValidObjectId(bookingId)) return null;
+  if (!mongoose.isValidObjectId(bookingId)) return null;
   await connectToDatabase();
 
   const updated = await BookingModel.findOneAndUpdate(
@@ -300,7 +300,7 @@ export async function rescheduleBooking({
   newStart,
   now,
 }: RescheduleArgs): Promise<RescheduleResult> {
-  if (!isValidObjectId(bookingId)) return { ok: false, reason: "not-found" };
+  if (!mongoose.isValidObjectId(bookingId)) return { ok: false, reason: "not-found" };
   await connectToDatabase();
 
   const current = await BookingModel.findOne({

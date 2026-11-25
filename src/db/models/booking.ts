@@ -1,4 +1,7 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import mongoose, { type InferSchemaType, type Model } from "mongoose";
+
+// mongoose is a CommonJS package, so its runtime exports come from the default import.
+const { Schema, model, models } = mongoose;
 import { activeStatuses, bookingStatuses } from "../../booking/status.js";
 
 const bookingSchema = new Schema(

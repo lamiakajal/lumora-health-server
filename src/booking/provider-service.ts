@@ -1,4 +1,4 @@
-import { isValidObjectId, type Types } from "mongoose";
+import mongoose, { type Types } from "mongoose";
 import { AvailabilityModel, BookingModel, ProviderModel } from "../db/models/index.js";
 import { connectToDatabase } from "../db/mongoose.js";
 import type { BookingEmailData } from "../email/templates.js";
@@ -68,7 +68,7 @@ export async function changeBookingStatus({
   providerId,
   now,
 }: ChangeArgs): Promise<ChangeResult> {
-  if (!isValidObjectId(bookingId)) return { ok: false, reason: "not-found" };
+  if (!mongoose.isValidObjectId(bookingId)) return { ok: false, reason: "not-found" };
   await connectToDatabase();
 
   const current = await BookingModel.findOne({

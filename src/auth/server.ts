@@ -49,6 +49,9 @@ export const auth = betterAuth({
     window: 60,
     max: 60,
     customRules: {
+      // Pages check the session on every load, and those calls come from the web app's
+      // server, so counting them per address would throttle everyone together.
+      "/get-session": false,
       "/sign-in/email": { window: 60, max: 5 },
       "/sign-up/email": { window: 60, max: 5 },
     },

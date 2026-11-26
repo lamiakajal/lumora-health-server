@@ -49,6 +49,15 @@ describe("api shell", () => {
     expect(res.body.error).toMatch(/No route/);
   });
 
+  it("answers 413 for a body over the size limit", async () => {
+    const res = await request(app)
+      .post("/api/bookings")
+      .set("Content-Type", "application/json")
+      .send(JSON.stringify({ reason: "x".repeat(200_000) }));
+    expect(res.status).toBe(413);
+    expect(res.body.error).toBe("Request body is too large");
+  });
+
   it("rejects malformed json without leaking internals", async () => {
     const res = await request(app)
       .post("/api/health")

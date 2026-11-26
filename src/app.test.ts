@@ -37,6 +37,13 @@ describe("api shell", () => {
     expect(other.headers["access-control-allow-origin"]).toBeUndefined();
   });
 
+  it("blocks data changes that come from another website", async () => {
+    const res = await request(app)
+      .post("/api/bookings")
+      .set("Origin", "https://evil.example");
+    expect(res.status).toBe(403);
+  });
+
   it("serves the auth endpoints", async () => {
     const res = await request(app).get("/api/auth/ok");
     expect(res.status).toBe(200);

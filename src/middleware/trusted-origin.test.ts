@@ -15,12 +15,11 @@ describe("requireTrustedOrigin", () => {
     expect(res.status).toBe(200);
   });
 
-  it.each(["POST", "PUT", "PATCH", "DELETE"] as const)(
+  it.each(["post", "put", "patch", "delete"] as const)(
     "blocks %s from another website",
-    async (method) => {
-      const res = await request(app)
-        [method.toLowerCase() as "post"]("/thing")
-        .set("Origin", "https://evil.example");
+    async (verb) => {
+      const agent = request(app);
+      const res = await agent[verb]("/thing").set("Origin", "https://evil.example");
       expect(res.status).toBe(403);
       expect(res.body.error).toMatch(/Cross-site/);
     },

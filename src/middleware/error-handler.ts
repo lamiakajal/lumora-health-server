@@ -2,6 +2,18 @@ import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
 import { HttpError } from "../lib/http-error.js";
 
+const clientErrorMessages: Record<number, string> = {
+  400: "Malformed request body",
+  413: "Request body is too large",
+  415: "Unsupported content type",
+};
+
+function clientErrorStatus(err: unknown): number | null {
+  if (typeof err !== "object" || err === null) return null;
+  const status = (err as { status?: unknown }).status;
+  return typeof status === "number" && status >= 400 && status < 500 ? status : null;
+}
+
 export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
   if (err instanceof ZodError) {
     res.status(400).json({
@@ -21,9 +33,13 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
     return;
   }
 
-  // Malformed JSON bodies surface from express.json as a 400 with a status field.
-  if (typeof err === "object" && err !== null && "status" in err && err.status === 400) {
-    res.status(400).json({ error: "Malformed request body" });
+  // The body parser reports problems with the request itself (bad JSON, too large, wrong
+  // content type) as errors that carry a 4xx status. Those are the caller's mistake, not ours.
+  const status = clientErrorStatus(err);
+  if (status) {
+    res
+      .status(status)
+      .json({ error: clientErrorMessages[status] ?? "Request could not be processed" });
     return;
   }
 

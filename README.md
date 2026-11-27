@@ -164,7 +164,7 @@ Routes a caller has no role for answer `404`, so staff endpoints are not adverti
 - **Input.** Every body is validated with Zod. Objects such as `{"$ne": null}` are rejected where
   text is expected, ids are checked before they reach a query, and bodies over 100 KB are refused.
 - **Sessions.** Better Auth sessions in `HttpOnly`, `SameSite=Lax` cookies, `Secure` in production.
-- **Brute force.** Sign in and sign up allow five attempts a minute, other auth routes sixty.
+- **Brute force.** Sign in and sign up allow five attempts a minute and other auth routes sixty (session checks are exempt).
   Counters live in the database, so the limit holds across serverless instances.
 - **Cross-site requests.** CORS only allows the web app, and data-changing requests from any other
   origin are refused with `403`.

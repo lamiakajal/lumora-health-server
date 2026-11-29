@@ -37,6 +37,13 @@ describe("api shell", () => {
     expect(other.headers["access-control-allow-origin"]).toBeUndefined();
   });
 
+  it("blocks data changes that come from another website", async () => {
+    const res = await request(app)
+      .post("/api/bookings")
+      .set("Origin", "https://evil.example");
+    expect(res.status).toBe(403);
+  });
+
   it("serves the auth endpoints", async () => {
     const res = await request(app).get("/api/auth/ok");
     expect(res.status).toBe(200);
@@ -47,6 +54,15 @@ describe("api shell", () => {
     const res = await request(app).get("/api/nope");
     expect(res.status).toBe(404);
     expect(res.body.error).toMatch(/No route/);
+  });
+
+  it("answers 413 for a body over the size limit", async () => {
+    const res = await request(app)
+      .post("/api/bookings")
+      .set("Content-Type", "application/json")
+      .send(JSON.stringify({ reason: "x".repeat(200_000) }));
+    expect(res.status).toBe(413);
+    expect(res.body.error).toBe("Request body is too large");
   });
 
   it("rejects malformed json without leaking internals", async () => {

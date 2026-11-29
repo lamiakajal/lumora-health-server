@@ -9,6 +9,7 @@ import type { Env } from "./config/env.js";
 import { createLogger } from "./lib/logger.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { noStore } from "./middleware/no-store.js";
+import { requireTrustedOrigin } from "./middleware/trusted-origin.js";
 import { notFound } from "./middleware/not-found.js";
 import { adminRouter } from "./routes/admin.js";
 import { availabilityRouter } from "./routes/availability.js";
@@ -47,6 +48,8 @@ export function createApp(env: Env) {
       legacyHeaders: false,
     }),
   );
+  app.use("/api", requireTrustedOrigin(allowedOrigins));
+
   // Better Auth reads the raw body itself, so it has to be mounted before express.json.
   app.all("/api/auth/*splat", toNodeHandler(auth));
 

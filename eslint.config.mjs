@@ -16,7 +16,14 @@ export default tseslint.config(
   {
     // Command line helpers run in Node and talk to the terminal on purpose.
     files: ["scripts/**/*.mjs"],
-    languageOptions: { globals: { process: "readonly", console: "readonly" } },
+    languageOptions: {
+      globals: {
+        process: "readonly",
+        console: "readonly",
+        fetch: "readonly",
+        setTimeout: "readonly",
+      },
+    },
     rules: { "no-console": "off" },
   },
 );

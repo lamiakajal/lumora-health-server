@@ -26,7 +26,7 @@ export type ProviderProfile = {
   timezone: string;
 };
 
-/** The doctor profile linked to a signed-in account (set with scripts/link-doctor.mjs). */
+/** The doctor profile linked to a signed-in account (linked by an administrator). */
 export async function getProviderForUser(
   userId: string,
 ): Promise<ProviderProfile | null> {

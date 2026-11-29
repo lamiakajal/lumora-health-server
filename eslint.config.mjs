@@ -13,4 +13,10 @@ export default tseslint.config(
       "no-console": "error",
     },
   },
+  {
+    // Command line helpers run in Node and talk to the terminal on purpose.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: { globals: { process: "readonly", console: "readonly" } },
+    rules: { "no-console": "off" },
+  },
 );

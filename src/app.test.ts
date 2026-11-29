@@ -37,6 +37,12 @@ describe("api shell", () => {
     expect(other.headers["access-control-allow-origin"]).toBeUndefined();
   });
 
+  it("serves the auth endpoints", async () => {
+    const res = await request(app).get("/api/auth/ok");
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true });
+  });
+
   it("answers unknown routes with a json 404", async () => {
     const res = await request(app).get("/api/nope");
     expect(res.status).toBe(404);

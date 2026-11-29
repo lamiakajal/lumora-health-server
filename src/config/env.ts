@@ -19,6 +19,9 @@ const envSchema = z.object({
       "Must be at least 32 characters. Generate one with: node -e \"console.log(require('crypto').randomBytes(32).toString('base64'))\"",
     ),
   BETTER_AUTH_URL: z.string().url("Must be a full URL such as http://localhost:4000"),
+  // Without a Resend key the API still works and emails are only written to the log.
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().default("Lumora Health <onboarding@resend.dev>"),
 });
 
 export type Env = z.infer<typeof envSchema>;

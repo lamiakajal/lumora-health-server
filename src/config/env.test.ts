@@ -38,6 +38,13 @@ describe("parseEnv", () => {
     );
   });
 
+  it("requires the cron secret to be long enough when set", () => {
+    expect(() => parseEnv({ ...valid, CRON_SECRET: "short" })).toThrowError(
+      /CRON_SECRET/,
+    );
+    expect(parseEnv({ ...valid, CRON_SECRET: "c".repeat(16) }).CRON_SECRET).toBeDefined();
+  });
+
   it("coerces the port from a string", () => {
     expect(parseEnv({ ...valid, PORT: "8080" }).PORT).toBe(8080);
   });

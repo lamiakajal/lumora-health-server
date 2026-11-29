@@ -4,6 +4,8 @@ export class HttpError extends Error {
     public readonly status: number,
     message: string,
     public readonly details?: unknown,
+    /** Per-field messages for forms, keyed by field name. */
+    public readonly fields?: Record<string, string>,
   ) {
     super(message);
     this.name = "HttpError";
@@ -20,6 +22,9 @@ export class HttpError extends Error {
   }
   static notFound(message = "Not found") {
     return new HttpError(404, message);
+  }
+  static unprocessable(message: string, fields?: Record<string, string>) {
+    return new HttpError(422, message, undefined, fields);
   }
   static conflict(message: string) {
     return new HttpError(409, message);
